@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>درس اللغة العربية - النشيد الوطني المغربي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #1d5b79, #2a9d8f);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+            border-bottom: 5px solid #e9c46a;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .content-area {
+            display: flex;
+            min-height: 600px;
+        }
+        
+        .slides-nav {
+            width: 280px;
+            background-color: #f8f9fa;
+            border-left: 1px solid #eaeaea;
+            padding: 20px 0;
+            overflow-y: auto;
+            max-height: 700px;
+        }
+        
+        .nav-title {
+            padding: 15px 20px;
+            background-color: #2a9d8f;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+        
+        .slide-list {
+            list-style: none;
+        }
+        
+        .slide-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eaeaea;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .slide-item:hover {
+            background-color: #e9f5f4;
+        }
+        
+        .slide-item.active {
+            background-color: #d1ecf1;
+            border-right: 4px solid #1d5b79;
+            font-weight: bold;
+        }
+        
+        .slide-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            max-height: 700px;
+        }
+        
+        .slide {
+            display: none;
+        }
+        
+        .slide.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-header {
+            color: #1d5b79;
+            border-bottom: 2px solid #e9c46a;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .slide-body {
+            font-size: 1.3rem;
+            line-height: 1.8;
+        }
+        
+        .lesson-section {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-right: 5px solid #2a9d8f;
+        }
+        
+        .lesson-title {
+            color: #1d5b79;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .lesson-title i {
+            margin-left: 10px;
+            color: #e9c46a;
+        }
+        
+        .vocabulary-box {
+            background-color: #e9f5f4;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px dashed #2a9d8f;
+        }
+        
+        .vocabulary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dotted #ccc;
+        }
+        
+        .vocabulary-term {
+            font-weight: bold;
+            color: #1d5b79;
+        }
+        
+        .interactive-area {
+            background-color: #f1f8ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 25px;
+            border: 2px solid #a2d2ff;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .nav-button {
+            background-color: #1d5b79;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-button:hover {
+            background-color: #2a9d8f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .progress-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 0 15px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: #2a9d8f;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .stats-box {
+            display: flex;
+            justify-content: space-around;
+            background-color: #f1f8ff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1d5b79;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .national-anthem {
+            background-color: #f9f3e9;
+            border: 2px solid #e9c46a;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: #5a3921;
+        }
+        
+        @media (max-width: 992px) {
+            .content-area {
+                flex-direction: column;
+            }
+            
+            .slides-nav {
+                width: 100%;
+                max-height: 250px;
+                border-left: none;
+                border-bottom: 1px solid #eaeaea;
+            }
+            
+            .slide-content {
+                max-height: 500px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            header {
+                padding: 20px 15px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .slide-content {
+                padding: 20px;
+            }
+            
+            .slide-header {
+                font-size: 1.5rem;
+            }
+            
+            .slide-body {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>درس اللغة العربية - الأسبوع الرابع</h1>
+            <div class="subtitle">النشيد الوطني المغربي - ورشتي القراءة</div>
+            <div class="subtitle">الصف الخامس - الفصل الدراسي الرابع</div>
+        </header>
+        
+        <div class="content-area">
+            <nav class="slides-nav">
+                <div class="nav-title">فهرس الشرائح</div>
+                <ul class="slide-list" id="slideList">
+                    <!-- سيتم ملء هذا القسم بواسطة JavaScript -->
+                </ul>
+            </nav>
+            
+            <main class="slide-content">
+                <div id="slideContainer">
+                    <!-- سيتم عرض الشرائح هنا بواسطة JavaScript -->
+                </div>
+                
+                <div class="buttons-container">
+                    <button id="prevBtn" class="nav-button">← الشريحة السابقة</button>
+                    
+                    <div class="progress-container">
+                        <span id="currentSlide">1</span>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <span id="totalSlides">20</span>
+                    </div>
+                    
+                    <button id="nextBtn" class="nav-button">الشريحة التالية →</button>
+                </div>
+                
+                <div class="stats-box">
+                    <div class="stat-item">
+                        <div class="stat-value" id="timeSpent">0</div>
+                        <div class="stat-label">دقيقة مستغرقة</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="slidesViewed">1</div>
+                        <div class="stat-label">شرائح معروضة</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">80%</div>
+                        <div class="stat-label">الهدف التعليمي</div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الشرائح
+        const slides = [
+            {
+                id: 1,
+                title: "افتتاح الحصة",
+                content: `
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>👋</i> ترحيب وبداية الحصة</div>
+                        <p>مرحبًا بكم، سنبدأ حصة اللغة العربية.</p>
+                        <p>قبل أن نبدأ حصة اليوم سأذكركم بشروط الحصول على نجمة السلوك الجيد. في كل حصة سيفوز ثلاثة منكم بالنجمة.</p>
+                    </div>
+                    
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>📋</i> توجيهات وتعليمات</div>
+                        <p>تعيين تلميذ(ة) للإجابة.</p>
+                        <p>توجيهات وشرح التعليمات.</p>
+                        <p>عرض فيديو.</p>
+                        <p>المرور بين الصفوف للمساعدة وتصحيح الإنجازات.</p>
+                        <p>عمل في ثنائيات.</p>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                title: "هيكلة حصة اليوم",
+                content: `
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>📅</i> تنظيم حصة اليوم</div>
+                        <p><strong>طلاقة - 01:</strong> أنشطة اعتيادية - النشيد الوطني المغربي... توقع وتحقق</p>
+                        <p><strong>ورشة القراءة - الحصة 1 - 02:</strong> النشيد الوطني المغربي... الفهم والاستثمار</p>
+                        <p><strong>ورشة القراءة - الحصة 2 - 03:</strong> أنشطة الفهم والاستثمار</p>
+                    </div>
+                    
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>🎯</i> الأهداف التعليمية</div>
+                        <p>على الأقل <strong>80% من المتعلمين</strong> سيكونون قادرين على:</p>
+                        <ul>
+                            <li>قراءة النشيد الوطني بطلاقة وفهم</li>
+                            <li>فهم معاني المفردات الأساسية في النشيد</li>
+                            <li>الاستجابة لأنشطة الفهم والاستثمار</li>
+                            <li>احترام قواعد السلوك الصفي</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 3,
+                title: "تدبير السلوك",
+                content: `
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>⭐</i> شروط نجمة السلوك الجيد</div>
+                        <p>كي أستأذن لأخذ الكلمة: ألزم مكاني ثم أرفع أصبعي للإجابة.</p>
+                        <p>أنجز واجباتي المنزلية بمفردي.</p>
+                        <p>أثناء الشرح، أنتبه وأركز جيدًا ولا أزعج زملائي.</p>
+                        <p>ضعوا اللوحة على الطاولة، الكراسة والدفتر والمقلمة في القمطر.</p>
+                    </div>
+                    
+                    <div class="interactive-area">
+                        <p><strong>تحدي السلوك:</strong> في نهاية الحصة، سيفوز ثلاثة تلاميذ بنجمة السلوك الجيد.</p>
+                        <p>هل أنت مستحق للحصول على نجمة السلوك اليوم؟</p>
+                        <button onclick="alert('أحسنت! استمر في هذا السلوك الإيجابي.')">نعم، أنا أحترم قواعد الصف</button>
+                    </div>
+                `
+            },
+            {
+                id: 4,
+                title: "نشاط اعتيادي: الطلاقة",
+                content: `
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>📖</i> تدريب على الطلاقة</div>
+                        <p>ستتدربون في هذه الحصة على قراءة فقرة بدقة وسرعة.</p>
+                        <p>من يقرأ؟ تابعوا معي.</p>
+                    </div>
+                    
+                    <div class="interactive-area">
+                        <div class="lesson-title"><i>🏆</i> تحدّي الطلاقة</div>
+                        <p>الآن سنمر لتحدي الطلاقة. سأسحب 5 بطاقات تحمل أسماء 5 متعلمين. سأنادي على المتعلم الأول ليقرأ النص بطلاقة.</p>
+                        <p>أنادي على التلميذ الأول: ..................................</p>
+                        <button onclick="selectRandomStudent()">سحب اسم عشوائي</button>
+                        <p id="selectedStudent" style="margin-top: 15px; font-weight: bold; color: #1d5b79;"></p>
+                    </div>
+                `
+            },
+            {
+                id: 5,
+                title: "الفائزون بنجمة الطلاقة",
+                content: `
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>🏅</i> نتائج تحدّي الطلاقة</div>
+                        <p>الفائزون بنجمة الطلاقة هم:</p>
+                        <ul>
+                            <li>التلميذ الأول: ..................................</li>
+                            <li>التلميذ الثاني: ..................................</li>
+                            <li>التلميذ الثالث: ..................................</li>
+                        </ul>
+                        <p>مبروك للفائزين! استمروا في القراءة بطلاقة.</p>
+                    </div>
+                    
+                    <div class="interactive-area">
+                        <p><strong>سجل أسماء الفائزين هنا:</strong></p>
+                        <input type="text" id="winner1" placeholder="اسم الفائز الأول" style="width: 100%; padding: 10px; margin-bottom: 10px; font-family: inherit;">
+                        <input type="text" id="winner2" placeholder="اسم الفائز الثاني" style="width: 100%; padding: 10px; margin-bottom: 10px; font-family: inherit;">
+                        <input type="text" id="winner3" placeholder="اسم الفائز الثالث" style="width: 100%; padding: 10px; margin-bottom: 10px; font-family: inherit;">
+                        <button onclick="saveWinners()">حفظ أسماء الفائزين</button>
+                    </div>
+                `
+            },
+            {
+                id: 6,
+                title: "ورشة القراءة - الحصة 1",
+                content: `
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>📚</i> ورشة القراءة - الحصة 1</div>
+                        <p>النشيد الوطني المغربي... توقع وتحقق.</p>
+                        <p>سنقرأ النشيد الوطني. متى يتم عزف النشيد الوطني؟</p>
+                    </div>
+                    
+                    <div class="national-anthem">
+                        <p><strong>النشيد الوطني المغربي</strong></p>
+                        <p>منبت الأحرار * مشرق الأنوار</p>
+                        <p>منتدى السؤدد * وحماه</p>
+                        <p>دمت منتداه * وحماه</p>
+                        <p>عشت في الأوطان * للعلى عنوان</p>
+                        <p>ملء كل جنان * ذكرى كل لسان</p>
+                        <p>بالروح * بالجسد</p>
+                        <p>هب فتاك * لبي نداك</p>
+                        <p>في فمي * وفي دمي</p>
+                        <p>هواك * ثار نور ونار</p>
+                        <p>اخوتي هيا * للعلى سعيا</p>
+                        <p>نشهد الدنيا * أنا هنا نحيا</p>
+                    </div>
+                `
+            },
+            {
+                id: 7,
+                title: "مفردات النشيد",
+                content: `
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>🔤</i> مفردات تفيدنا في فهم النص</div>
+                        <p>قبل قراءة النص سنتعرف على مفردات تفيدنا في فهم النص. سأقرأ أولاً. من يقرأ مثلي؟</p>
+                    </div>
+                    
+                    <div class="vocabulary-box">
+                        <div class="vocabulary-item">
+                            <span class="vocabulary-term">السؤدد</span>
+                            <span>المجد، والسيادة والعزة والشفرة</span>
+                        </div>
+                        <div class="vocabulary-item">
+                            <span class="vocabulary-term">منتدى</span>
+                            <span>ملتقى - محفل</span>
+                        </div>
+                        <div class="vocabulary-item">
+                            <span class="vocabulary-term">هبَّ</span>
+                            <span>احتد - تهيج</span>
+                        </div>
+                        <div class="vocabulary-item">
+                            <span class="vocabulary-term">ثارَ</span>
+                            <span>احتد - تهيج</span>
+                        </div>
+                    </div>
+                    
+                    <div class="interactive-area">
+                        <p><strong>الآن، سنربط كل كلمة بالتعريف المناسب لها:</strong></p>
+                        <p>ما المقصود بالسؤدد؟ منتدى؟ هب؟ ثار؟</p>
+                        <button onclick="showVocabularyGame()">ابدأ نشاط الربط</button>
+                    </div>
+                `
+            },
+            {
+                id: 8,
+                title: "التوقع قبل القراءة",
+                content: `
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>🔍</i> التوقع والتحقق</div>
+                        <p>لاحظوا عنوان النص والصور. من منكم لديه فكرة عن بعض المعاني التي يحملها النشيد الوطني؟</p>
+                        <p>سأسجل بعض أجابتكم وتوقعاتكم على السبورة لكي نتحقق منها بعد قراءة النص.</p>
+                    </div>
+                    
+                    <div class="interactive-area">
+                        <p><strong>سجل توقعاتك هنا:</strong></p>
+                        <textarea id="predictions" rows="4" placeholder="ما الذي تتوقع أن تجده في النشيد الوطني؟" style="width: 100%; padding: 10px; font-family: inherit; margin-bottom: 15px;"></textarea>
+                        <button onclick="savePredictions()">حفظ التوقعات</button>
+                    </div>
+                `
+            },
+            {
+                id: 9,
+                title: "القراءة الصامتة",
+                content: `
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>🤫</i> القراءة الصامتة</div>
+                        <p>خذوا كراساتكم، الصفحة 50. اقرؤوا النص قراءة صامتة لتتحققوا من توقعاتكم.</p>
+                        <p>من توقع ما جاء في النص؟ أين قرأت ذلك في النص؟</p>
+                    </div>
+                    
+                    <div class="interactive-area">
+                        <p><strong>سجل المعجم الذي درسناه على كراساتكم.</strong></p>
+                        <p>سأقرأ النص؛ تابعوا معي؛ سطروا على مفردات المعجم التي تعلمناها عندما نصل إليها.</p>
+                        <div style="background-color: white; padding: 15px; border-radius: 5px; margin-top: 15px;">
+                            <p><strong>كلمات ينبغي تخطيطها:</strong> السؤدد، منتدى، هبَّ، ثارَ</p>
+                            <button onclick="startReadingTimer()">بدء计时 القراءة</button>
+                            <p id="readingTimer" style="margin-top: 10px; font-weight: bold;"></p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 10,
+                title: "ورشة القراءة - الحصة 2",
+                content: `
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>📖</i> ورشة القراءة - الحصة 2</div>
+                        <p>النشيد الوطني المغربي - الفهم والاستثمار</p>
+                        <p>الآن سيقرأ كل واحد منكم مقطعًا من النشيد مع احترام قواعد القراءة السليمة.</p>
+                        <p>من يقرأ؟</p>
+                    </div>
+                    
+                    <div class="interactive-area">
+                        <p><strong>اقرأ المقطع التالي من النشيد:</strong></p>
+                        <div style="background-color: #f9f3e9; padding: 20px; border-radius: 8px; margin-bottom: 15px; text-align: center; font-size: 1.2rem;">
+                            <p>"منبت الأحرار * مشرق الأنوار</p>
+                            <p>منتدى السؤدد * وحماه"</p>
+                        </div>
+                        <button onclick="recordReading()">تسجيل قراءتي</button>
+                        <p id="readingFeedback" style="margin-top: 10px;"></p>
+                    </div>
+                `
+            },
+            {
+                id: 11,
+                title: "العمل في مجموعات ثنائية",
+                content: `
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>👥</i> العمل في مجموعات ثنائية</div>
+                        <p>الآن ستنجزون أنشطة في مجموعات ثنائية.</p>
+                        <p>خذوا الصفحة 51 من كراساتكم.</p>
+                        <p>سأمر بين الصفوف لمساعدتكم.</p>
+                    </div>
+                    
+                    <div class="interactive-area">
+                        <p><strong>نشاط المجموعة:</strong></p>
+                        <ol>
+                            <li>اقرأ الأسئلة في الصفحة 51 مع زميلك</li>
+                            <li>ناقش الإجابات المحتملة</li>
+                            <li>سجلا إجابتكما في الكراسة</li>
+                        </ol>
+                        <button onclick="showGroupActivity()">عرض نشاط المجموعة</button>
+                    </div>
+                `
+            },
+            {
+                id: 12,
+                title: "تصحيح النشاط الجماعي",
+                content: `
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>✏️</i> تصحيح النشاط الجماعي</div>
+                        <p>نصحح: من يقدم لنا عمل مجموعته. هل أنتم متفقون؟ لماذا؟</p>
+                        <p>صححوا.</p>
+                    </div>
+                    
+                    <div class="interactive-area">
+                        <p><strong>الإجابات النموذجية:</strong></p>
+                        <ol>
+                            <li>النشيد الوطني يعبر عن حب الوطن والافتخار به.</li>
+                            <li>يتم عزف النشيد الوطني في المناسبات الرسمية والوطنية.</li>
+                            <li>كلمة "السؤدد" تعني المجد والسيادة والعزة والشفرة.</li>
+                        </ol>
+                        <p>هل كانت إجاباتكم متطابقة؟</p>
+                        <button onclick="checkAnswers()">مقارنة الإجابات</button>
+                    </div>
+                `
+            },
+            {
+                id: 13,
+                title: "العمل الفردي",
+                content: `
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>🙋</i> العمل الفردي</div>
+                        <p>الآن سيعمل كل واحد منكم بمفرده.</p>
+                        <p>أنجزوا النشاط 2 على كراساتكم.</p>
+                        <p>سأمر بين الصفوف لمساعدتكم. معكم 7 دقائق للإنجاز.</p>
+                    </div>
+                    
+                    <div class="interactive-area">
+                        <div class="lesson-title"><i>⏱️</i>计时 النشاط الفردي</div>
+                        <p>لديكم 7 دقائق لإنجاز النشاط 2.</p>
+                        <button onclick="startIndividualActivityTimer()">بدء计时 7 دقائق</button>
+                        <p id="activityTimer" style="margin-top: 10px; font-weight: bold; font-size: 1.2rem;"></p>
+                    </div>
+                `
+            },
+            {
+                id: 14,
+                title: "تصحيح النشاط الفردي",
+                content: `
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>✅</i> تصحيح النشاط الفردي</div>
+                        <p>نصحح. من يجيب عن السؤال الأول؟ هل أنتم متفقون؟ أين ورد الجواب في النص؟</p>
+                        <p>صححوا.</p>
+                    </div>
+                    
+                    <div class="interactive-area">
+                        <p><strong>السؤال الأول:</strong> متى اعتمد النشيد الوطني المغربي؟</p>
+                        <p><strong>الإجابة:</strong> اعتمد النشيد الوطني المغربي سنة 1956، أي بعد الاستقلال.</p>
+                        <p>هل كانت إجابتكم صحيحة؟</p>
+                        <div>
+                            <button onclick="markAnswerCorrect()">نعم، إجابتي صحيحة</button>
+                            <button onclick="markAnswerIncorrect()">لا، أريد تصحيح إجابتي</button>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 15,
+                title: "مؤلف النشيد",
+                content: `
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>✍️</i> مؤلف النشيد الوطني</div>
+                        <p>نصحح. من يجيب عن السؤال الثاني؟ هل أنتم متفقون؟ أين ورد الجواب في النص؟</p>
+                        <p>صححوا.</p>
+                    </div>
+                    
+                    <div class="interactive-area">
+                        <p><strong>السؤال الثاني:</strong> من كتب كلمات النشيد الوطني المغربي؟</p>
+                        <p><strong>الإجابة:</strong> كتب كلمات النشيد الوطني المغربي، الأستاذ والكاتب علي الصقلي الحسيني.</p>
+                        <p>هل كانت إجابتكم صحيحة؟</p>
+                        <div>
+                            <button onclick="markAnswerCorrect()">نعم، إجابتي صحيحة</button>
+                            <button onclick="markAnswerIncorrect()">لا، أريد تصحيح إجابتي</button>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 16,
+                title: "شعار المغرب",
+                content: `
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>🦁</i> شعار المملكة المغربية</div>
+                        <p>شعار بلدنا هو:</p>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <div style="font-size: 3rem;">🦁</div>
+                            <p><strong>الأسد</strong> رمز القوة والشجاعة</p>
+                        </div>
+                    </div>
+                    
+                    <div class="interactive-area">
+                        <p><strong>معلومات عن شعار المغرب:</strong></p>
+                        <ul>
+                            <li>يظهر في الشعار أسد يرتدي تاجًا</li>
+                            <li>الشعار يحتوي على الشمس كرمز للنور</li>
+                            <li>يوجد في الشعار جبال الأطلس</li>
+                            <li>الشعار يحمل شعار "إن تنصروا الله ينصركم"</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 17,
+                title: "ما تعلمناه اليوم",
+                content: `
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>🧠</i> مراجعة التعلم</div>
+                        <p>ماذا تعلمت اليوم؟</p>
+                        <ul>
+                            <li>قراءة النشيد الوطني بطلاقة</li>
+                            <li>فهم معاني مفردات النشيد</li>
+                            <li>معرفة تاريخ اعتماد النشيد الوطني (1956)</li>
+                            <li>معرفة مؤلف النشيد (علي الصقلي الحسيني)</li>
+                            <li>فهم رمزية شعار المغرب</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="interactive-area">
+                        <p><strong>اختبر معرفتك:</strong></p>
+                        <button onclick="startQuiz()">بدء اختبار سريع</button>
+                        <div id="quizResult" style="margin-top: 15px;"></div>
+                    </div>
+                `
+            },
+            {
+                id: 18,
+                title: "الواجب المنزلي",
+                content: `
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>📝</i> الواجب المنزلي</div>
+                        <p>من يذكرنا بتعاريف هذه الكلمات؟</p>
+                        
+                        <div class="vocabulary-box">
+                            <div class="vocabulary-item">
+                                <span class="vocabulary-term">السؤدد</span>
+                                <span>المجد، والسيادة والعزة والشفرة</span>
+                            </div>
+                            <div class="vocabulary-item">
+                                <span class="vocabulary-term">منتدى</span>
+                                <span>ملتقى - محفل</span>
+                            </div>
+                            <div class="vocabulary-item">
+                                <span class="vocabulary-term">هبَّ</span>
+                                <span>احتد - تهيج</span>
+                            </div>
+                            <div class="vocabulary-item">
+                                <span class="vocabulary-term">ثارَ</span>
+                                <span>احتد - تهيج</span>
+                            </div>
+                        </div>
+                        
+                        <p><strong>الواجب:</strong> احفظوا الجزء الأول من النشيد الوطني في منازلكم.</p>
+                    </div>
+                    
+                    <div class="interactive-area">
+                        <p><strong>تدرب على حفظ النشيد:</strong></p>
+                        <button onclick="practiceMemorization()">بدء تمرين الحفظ</button>
+                        <div id="memorizationPractice" style="margin-top: 15px;"></div>
+                    </div>
+                `
+            },
+            {
+                id: 19,
+                title: "الفائزون بنجمة السلوك",
+                content: `
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>🏆</i> الفائزون بنجمة السلوك الجيد</div>
+                        <p>الفائزون بنجمة السلوك الجيد هم:</p>
+                        <ul>
+                            <li>التلميذ الأول: ..................................</li>
+                            <li>التلميذ الثاني: ..................................</li>
+                            <li>التلميذ الثالث: ..................................</li>
+                        </ul>
+                        <p>مبروك للفائزين! كونوا قدوة لزملائكم في الحصة المقبلة.</p>
+                    </div>
+                    
+                    <div class="interactive-area">
+                        <p><strong>سجل أسماء الفائزين بنجمة السلوك:</strong></p>
+                        <input type="text" id="behaviorWinner1" placeholder="اسم الفائز الأول" style="width: 100%; padding: 10px; margin-bottom: 10px; font-family: inherit;">
+                        <input type="text" id="behaviorWinner2" placeholder="اسم الفائز الثاني" style="width: 100%; padding: 10px; margin-bottom: 10px; font-family: inherit;">
+                        <input type="text" id="behaviorWinner3" placeholder="اسم الفائز الثالث" style="width: 100%; padding: 10px; margin-bottom: 10px; font-family: inherit;">
+                        <button onclick="saveBehaviorWinners()">حفظ أسماء الفائزين</button>
+                    </div>
+                `
+            },
+            {
+                id: 20,
+                title: "ختام الحصة",
+                content: `
+                    <div class="lesson-section">
+                        <div class="lesson-title"><i>👋</i> نهاية الحصة</div>
+                        <p>إلى اللقاء في الحصة المقبلة.</p>
+                        <p>بناء على إنجازات المتعلمين خلال الممارسة المستقلة، تسجل النسبة على صفحة اليوم من مذكرة الأستاذ.</p
